@@ -4,6 +4,15 @@
 #include <vector>
 #include <string>
 
+//TODO since its important to have polymorphism between CoreEvent and CoreDataEvent (and even potentially future types)
+//in the coming commits i'll change how CoreEvents are handled in CoreModule interfaces. namely, this means
+//adding a flag that denotes whether the event itself is a CoreDataEvent, CoreEvent or another type inside baseclass
+//and making sure to handle all CoreEvent variants with a pointer or reference to the base class, and simply check the
+//flag when being sent into an interface. This respects polymorphism and will lead to a simpler interface for all
+//objects that have to deal with events in any way. Also, it allows extensibility of CoreEvent types (like perhaps
+//a type that contains a specific instance_id where a module with exactly that instance_id will be the only
+//acceptable recipient)
+
 struct CoreEvent {
     std::string context_id, event_id;
 };
