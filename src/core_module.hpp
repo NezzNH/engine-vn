@@ -32,8 +32,7 @@ public:
     CoreModule(std::string, CoreDataSpace*);
 
     bool is_subscribed_to_event(std::string);
-    bool is_subscribed_to_event(CoreEvent);
-    bool is_subscribed_to_event(CoreDataEvent);
+    bool is_subscribed_to_event(const CoreEvent&) const;
 
     void add_incoming_event_subscription(std::string);
     void add_outgoing_event_subscription(std::string);
@@ -42,7 +41,7 @@ public:
     void activate_module();
     void deactivate_module();
 
-    virtual CoreEvent hand_off_event_sync(CoreEvent) = 0;
+    virtual CoreEvent hand_off_event_sync(CoreEvent&) = 0; //TODO will have to do std::unique_ptr<CoreEvent> return type
     virtual CoreEvent hand_off_event_sync(CoreDataEvent) = 0;
 
     //TODO async methods

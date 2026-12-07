@@ -13,16 +13,23 @@
 //a type that contains a specific instance_id where a module with exactly that instance_id will be the only
 //acceptable recipient)
 
+enum class CoreEventType {
+	SIMPLE,
+	DATA
+}; //can declare more here when needed
+ 
 struct CoreEvent {
     std::string context_id, event_id;
+    CoreEventType type = CoreEventType::SIMPLE;
 };
 
 struct CoreDataEvent : CoreEvent {
     std::string data_section_id, data_type_id;
+    CoreEventType type = CoreEventType::DATA;
 };
 
 struct CoreEventRegister {
-    CoreEvent event;
+    CoreEvent event; //TODO this will have to be some kind of polymorphic capable piece of code
     std::string description;
 };
 
