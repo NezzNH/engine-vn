@@ -94,12 +94,13 @@ CoreModule::CoreModule() {
     this->module_id = DEFAULT_MODULE_ID;
 }
 
-CoreModule::CoreModule(std::string module_id) : CoreModule() {
+CoreModule::CoreModule(std::string module_id = DEFAULT_MODULE_ID, 
+		uint64_t instance_id = 0) : CoreModule() {
     this->module_id = module_id;
+    this->instance_id = instance_id;
 }
 
-CoreModule::CoreModule(std::string module_id, CoreDataSpace* data_space_p) : CoreModule() {
-    this->module_id = module_id;
+CoreModule::CoreModule(std::string module_id, CoreDataSpace* data_space_p, uint64_t instance_id) : CoreModule(module_id, instance_id) {
     this->data_space_p = data_space_p;
 }
 
@@ -135,13 +136,13 @@ bool CoreModule::is_active() {return this->b_is_active;}
 void CoreModule::activate_module() {this->b_is_active = true;}
 void CoreModule::deactivate_module() {this->b_is_active = false;}
 
-bool CoreModule::is_subscribed_to_event(std::string event) {
+bool CoreModule::is_subscribed_to_event(std::string event) const {
     return this->is_subscribed_to_event(CoreEvent{
         get_context_of_event(event),
         get_name_of_event(event)});
 }
 
-bool CoreModule::is_subscribed_to_event(CoreEvent event){
+bool CoreModule::is_subscribed_to_event(const CoreEvent& event) const {
     bool context_collision = false;
     uint16_t context_collision_index;
 

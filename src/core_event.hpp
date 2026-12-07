@@ -29,17 +29,11 @@ struct CoreDataEvent : CoreEvent {
 };
 
 struct CoreEventRegister {
-    CoreEvent event; //TODO this will have to be some kind of polymorphic capable piece of code
-    std::string description;
-};
-
-struct CoreEventContext {
-    std::vector<CoreEvent> event;
-    std::string context_id;
+    std::string context_id, event_id, description;
 };
 
 struct CoreEventContextIndex {
-    std::vector<std::string> event_ids;
+    std::vector<CoreEventRegister> event_ids;
     std::string context_id;
 };
 
