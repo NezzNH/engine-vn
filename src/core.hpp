@@ -33,10 +33,8 @@ public:
     Core();
 
     void main_loop();
-    void route_event(CoreEvent);
-    void route_event(CoreDataEvent);
-    void take_core_event(CoreEvent);
-    void take_core_event(CoreDataEvent);
+    void route_event(CoreEvent&);
+    void take_core_event(CoreEvent&);
 
     void register_module(std::string, std::vector<std::string>);
 };

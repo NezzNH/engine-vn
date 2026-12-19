@@ -37,21 +37,37 @@ int main() {
             Clean up all objects, (serialize if possible any information in the data_spaces), and close.
     */
 
-    IntegerIterator it1;
-
-    std::vector<std::string> it_incoming_events, it_outgoing_events;
-
-    it_incoming_events = it1.get_incoming_events();
-    it_outgoing_events = it1.get_outgoing_events();
-
-    std::cout << "\nINCOMING EVENTS:\n";
-
-    for (int16_t i = 0; i < it_incoming_events.size(); ++i)
-        std::cout << it_incoming_events.at(i) << "\n";
-
-    std::cout << "\nOUTGOING_EVENTS:\n";
-
-    for (int16_t i = 0; i < it_outgoing_events.size(); ++i)
-        std::cout << it_outgoing_events.at(i) << "\n";
-
+	/*
+	 *	After a bunch more refactoring, the startup procedure should look like this:
+	 *
+	 *	Registering modules is first priority. They carry with them the totality of all events possible in the current running program.
+	 *	Modules can either be dynamically linked (probably going to be the norm for most modules that do hardware-facing stuff, though certain frameworks exist
+	 *	to take care of that on their end already... why am i doing this project in the first place?
+	 *
+	 *	The statically defined modules (a majority of modules in the beginning of this project's existance, I'm sure) will be declared using a static
+	 *	declaration list which I add to myself.
+	 *
+	 *	Dynamically linked modules take the form of .dll files on Windows, or .so files on Linux. These will likely be handled using a list of file locations
+	 *	in which module .dlls can be found, and after scanning and explictly loading them, the rest should work the same (memory management may be slightly diff)
+	 *
+	 *	As for how the modules should then be created, I'm guessing some kind of factory design pattern will do good here. Since all objects are of the Base Class
+	 *	CoreModule, I'm guessing it'll be a static (in the case of static modules) or dynamic (in the case of dynamic modules) list of constructors. This is
+	 *	on top of the already existing Core CoreModule registry of all possible modules.
+	 *
+	 *	Then, the states load. I'm thinking the approach will be the same here, where statically defined States are supplied as a static list which is defined at
+	 *	compile time, and a dynamic list which has to be scanned in at runtime from some project folder or such (specifics about project management systems are
+	 *	to be determined later, idk right now). After this, the states are checked for unknown modules or events, in which case states are either ommited
+	 *	, fallen back to some default states, or the program fails (if I'm being honest, probably that last one).
+	 *
+	 *	After this, the state is scanned for an initial state, and the initial state is instantiated as the current running state of the program. This is, of course
+	 *	the Core's responsiblity, and should be handled by some CoreStateManager or some such. After that, the main running loop can begin, whose synchronous form
+	 *	is rather simple.
+	 *
+	 *	Changes from the last time i wrote this are actually VALID polymorphism (not technically the whole story, event handling is different per event type, but it
+	 *	is polymorphic in the sense of enqueuing, dequeueing and general transportation and management within the program.)
+	 *
+	 *	That's all I'm bothering the write for now. It should cover the new startup procedure nicely. Why is main() a giant wall of text? Good question.
+	 *
+	 *
+	 * */
 }
