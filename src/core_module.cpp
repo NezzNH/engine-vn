@@ -104,7 +104,7 @@ CoreModule::CoreModule(std::string module_id, CoreDataSpace* data_space_p, uint6
     this->data_space_p = data_space_p;
 }
 
-std::vector<std::string> CoreModule::get_incoming_events() {
+std::vector<std::string> CoreModule::get_incoming_events() const {
     std::string curr_context;
     std::vector<std::string> result;
 
@@ -118,7 +118,7 @@ std::vector<std::string> CoreModule::get_incoming_events() {
     return result;
 }
 
-std::vector<std::string> CoreModule::get_outgoing_events() {
+std::vector<std::string> CoreModule::get_outgoing_events() const {
     std::string curr_context;
     std::vector<std::string> result;
 
@@ -166,15 +166,16 @@ bool CoreModule::is_subscribed_to_event(const CoreEvent& event) const {
     return false;
 }
 
-bool CoreModule::is_subscribed_to_event(CoreDataEvent event) {
+bool CoreModule::is_subscribed_to_event(CoreDataEvent event) const {
     //return this->is_subscribed_to_event(event) CHECK IF THIS DOWNCASTING LOSES VITAL DATA. IF NOT WE CAN DO THIS :O
 
     return this->is_subscribed_to_event(CoreEvent{event.context_id,event.event_id});
 }
 
-uint64_t CoreModule::get_instance_id() {return this->instance_id;}
+uint64_t CoreModule::get_instance_id() const {return this->instance_id;}
 
 void CoreModule::set_instance_id(uint64_t instance_id) {
-    this->instance_id = instance_id;}
+    this->instance_id = instance_id;
+}
 
 

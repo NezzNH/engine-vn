@@ -71,7 +71,7 @@ public:
     InputHandler();
     InputHandler(Console*);
 
-    CoreEvent hand_off_event_sync(CoreEvent) override;
+    std::unique_ptr<CoreEvent> hand_off_event_sync(CoreEvent&) override;
 
     InputEventType peek_input_type();
 

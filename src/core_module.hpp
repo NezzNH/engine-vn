@@ -2,6 +2,7 @@
 #define CORE_MODULE_H
 
 #include <vector>
+#include <memory>
 
 #include "core_event.hpp"
 #include "core_data_space.hpp"
@@ -36,21 +37,21 @@ public:
     void add_incoming_event_subscription(std::string);
     void add_outgoing_event_subscription(std::string);
 
-    bool is_active();
+    bool is_active() const;
     void activate_module();
     void deactivate_module();
 
-    virtual CoreEvent hand_off_event_sync(CoreEvent&) = 0; //TODO will have to do std::unique_ptr<CoreEvent> return type
+    virtual std::unique_ptr<CoreEvent> hand_off_event_sync(CoreEvent&) = 0; //TODO will have to do std::unique_ptr<CoreEvent> return type
 
     //TODO async methods
     //virtual void hand_off_event_async(CoreEvent) = 0;
     //virtual void hand_off_event_async(CoreDataEvent) = 0;
-    bool is_busy();
+    bool is_busy() const;
 
-    std::vector<std::string> get_incoming_events();
-    std::vector<std::string> get_outgoing_events();
+    std::vector<std::string> get_incoming_events() const;
+    std::vector<std::string> get_outgoing_events() const;
 
-    uint64_t get_instance_id();
+    uint64_t get_instance_id() const;
     void set_instance_id(uint64_t);
 };
 

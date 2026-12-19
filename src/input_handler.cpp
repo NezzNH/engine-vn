@@ -82,6 +82,6 @@ bool InputHandler::pop_input_event(std::unique_ptr<InputEvent>* event) {
     return true;
 }
 
-CoreEvent InputHandler::hand_off_event_sync(CoreEvent input_event) {
-    return input_event;
+std::unique_ptr<CoreEvent> InputHandler::hand_off_event_sync(CoreEvent& input_event) {
+    return std::make_unique<CoreEvent>(input_event);
 }

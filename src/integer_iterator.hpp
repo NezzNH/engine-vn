@@ -13,13 +13,12 @@
 
 class IntegerIterator : public CoreModule {
 private:
-    uint64_t the_integer;
+    uint64_t the_integer; //TODO make this only a local copy of a CoreDataSpace reserved value
     void integer_increment();
 public:
     IntegerIterator();
 
-    CoreEvent hand_off_event_sync(CoreEvent) override;
-    CoreEvent hand_off_event_sync(CoreDataEvent) override;
+    std::unique_ptr<CoreEvent> hand_off_event_sync(CoreEvent&) override;
 
     //void hand_off_event_async(CoreEvent) override;
     //void hand_off_event_async(CoreDataEvent) override;

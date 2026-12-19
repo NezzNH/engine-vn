@@ -21,15 +21,11 @@ IntegerIterator::IntegerIterator() {
 
 void IntegerIterator::integer_increment() {this->the_integer++;}
 
-CoreEvent IntegerIterator::hand_off_event_sync(CoreEvent event) {
+std::unique_ptr<CoreEvent> IntegerIterator::hand_off_event_sync(CoreEvent& event) {
     if (event.event_id == "update") {
         this->integer_increment();
-        return {"integer_iterator","updated"};
+	return std::make_unique<CoreEvent>("integer_iterator","updated");
     }
     else
-        return {"core","blank"};
-}
-
-CoreEvent IntegerIterator::hand_off_event_sync(CoreDataEvent event) {
-    return this->hand_off_event_sync(CoreEvent{event.context_id, event.event_id});
+  	return std::make_unique<CoreEvent>("core","blank");
 }

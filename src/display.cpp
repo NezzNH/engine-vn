@@ -45,10 +45,6 @@ Display::Display() {
     
 }
 
-CoreEvent Display::hand_off_event_sync(CoreEvent event) {
-    return {"display", "blank"};
-}
-
-CoreEvent Display::hand_off_event_sync(CoreDataEvent event) {
-     return {"display", "blank"};   
+std::unique_ptr<CoreEvent> Display::hand_off_event_sync(CoreEvent& event) {
+    return std::make_unique<CoreEvent>("core","blank");
 }

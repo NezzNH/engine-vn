@@ -40,8 +40,7 @@ private:
 public:
     Display();
 
-    CoreEvent hand_off_event_sync(CoreEvent) override;
-    CoreEvent hand_off_event_sync(CoreDataEvent) override;
+    std::unique_ptr<CoreEvent> hand_off_event_sync(CoreEvent&) override;
 
     //void hand_off_event_async(CoreEvent) override;
     //void hand_off_event_async(CoreDataEvent) override;
